@@ -4,6 +4,7 @@ import com.hariharanweb.agentic_demo_workshop.dto.Holiday;
 import com.hariharanweb.agentic_demo_workshop.dto.HolidayType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -36,12 +37,21 @@ public class HolidayService {
         holidays.add(new Holiday("Onam", "3 September", HolidayType.OPTIONAL));
     }
 
+    @Tool(name = "get_holiday_list", description = "Gets a list of holidays both optional and public")
     public List<Holiday> getHolidayList() {
         return holidays;
     }
 
+    @Tool(name = "get_holiday_list_given_type", description = "Gets a list of holidays given the type of holiday")
     public List<Holiday> getHolidays(HolidayType holidayType) {
         return holidays.stream().filter(holiday -> holidayType.equals(holiday.type())).collect(Collectors.toList());
+    }
+
+    @Tool(name = "get_holiday_list_given_type", description = "Gets a list of holidays given the type of holiday")
+    public Holiday getHoliday(String name) {
+        return holidays.stream()
+                .filter(holiday -> name.equalsIgnoreCase(holiday.name()))
+                .findFirst().orElse(null);
     }
 }
 
