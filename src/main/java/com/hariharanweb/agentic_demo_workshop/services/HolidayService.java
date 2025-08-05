@@ -1,0 +1,48 @@
+package com.hariharanweb.agentic_demo_workshop.services;
+
+import com.hariharanweb.agentic_demo_workshop.dto.Holiday;
+import com.hariharanweb.agentic_demo_workshop.dto.HolidayType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class HolidayService {
+    private static final Logger logger = LoggerFactory.getLogger(HolidayService.class);
+    private final List<Holiday> holidays;
+
+    public HolidayService() {
+        holidays = new ArrayList<>();
+
+        holidays.add(new Holiday("Republic Day", "26 January", HolidayType.PUBLIC));
+        holidays.add(new Holiday("May Day", "1 May", HolidayType.PUBLIC));
+        holidays.add(new Holiday("Independence Day", "15 August", HolidayType.PUBLIC));
+        holidays.add(new Holiday("Gandhi Jayanthi", "2 October", HolidayType.PUBLIC));
+        holidays.add(new Holiday("Kannada Rajyotsava", "1 November", HolidayType.PUBLIC));
+        holidays.add(new Holiday("New year", "1 January", HolidayType.PUBLIC));
+        holidays.add(new Holiday("Diwali", "20 October", HolidayType.PUBLIC));
+        holidays.add(new Holiday("Ganesh Chaturti", "27 August", HolidayType.PUBLIC));
+        holidays.add(new Holiday("Christmas", "25 December", HolidayType.PUBLIC));
+
+        holidays.add(new Holiday("Sankranti", "14 January", HolidayType.OPTIONAL));
+        holidays.add(new Holiday("Holi", "14 March", HolidayType.OPTIONAL));
+        holidays.add(new Holiday("Good Friday", "18 April", HolidayType.OPTIONAL));
+        holidays.add(new Holiday("Onam", "3 September", HolidayType.OPTIONAL));
+        holidays.add(new Holiday("Ayudha Pooja", "1 October", HolidayType.OPTIONAL));
+        holidays.add(new Holiday("Onam", "3 September", HolidayType.OPTIONAL));
+    }
+
+    public List<Holiday> getHolidayList() {
+        return holidays;
+    }
+
+    public List<Holiday> getHolidays(HolidayType holidayType) {
+        return holidays.stream().filter(holiday -> holidayType.equals(holiday.type())).collect(Collectors.toList());
+    }
+}
+
+
