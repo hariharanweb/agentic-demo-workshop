@@ -1,0 +1,12 @@
+{
+    "holiday-mcp": {
+        "command": "java",
+        "args": [
+            "-jar",
+            "/Users/harihat/personal/agentic-demo-workshop/build/libs/agentic-demo-workshop-0.0.1-SNAPSHOT.jar"
+        ],
+        "env": {
+            "HELLO": "WORLD"
+        }
+    }
+}
