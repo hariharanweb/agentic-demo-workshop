@@ -39,16 +39,19 @@ public class HolidayService {
 
     @Tool(name = "get_holiday_list", description = "Gets a list of holidays both optional and public")
     public List<Holiday> getHolidayList() {
+        logger.info("Getting all holiday list");
         return holidays;
     }
 
     @Tool(name = "get_holiday_list_given_type", description = "Gets a list of holidays given the type of holiday")
     public List<Holiday> getHolidays(HolidayType holidayType) {
+        logger.info("Called with holiday type "+holidayType);
         return holidays.stream().filter(holiday -> holidayType.equals(holiday.type())).collect(Collectors.toList());
     }
 
-    @Tool(name = "get_holiday_list_given_type", description = "Gets a list of holidays given the type of holiday")
+    @Tool(name = "get_holiday_list_given_name", description = "Gets a list of holidays given the name of holiday")
     public Holiday getHoliday(String name) {
+        logger.info("Called with holiday name "+name);
         return holidays.stream()
                 .filter(holiday -> name.equalsIgnoreCase(holiday.name()))
                 .findFirst().orElse(null);
