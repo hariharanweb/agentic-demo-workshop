@@ -17,8 +17,8 @@ public class AgenticDemoWorkshopApplication {
         SpringApplication.run(AgenticDemoWorkshopApplication.class, args);
     }
 
-    @Bean
-    public List<ToolCallback> holidayTools(HolidayService holidayService) {
-        return List.of(ToolCallbacks.from(holidayService));
-    }
+//    @Bean
+//    public List<ToolCallback> holidayTools(HolidayService holidayService) {
+//        return List.of(ToolCallbacks.from(holidayService));
+//    }
 }
